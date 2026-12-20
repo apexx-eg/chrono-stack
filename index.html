@@ -33,10 +33,11 @@
   .sub{font-size:12px;color:var(--dim);letter-spacing:.06em;}
   .sub b{color:#b9d6f5;font-weight:600;font-variant-numeric:tabular-nums;}
 
-  .combo{position:fixed;top:calc(96px + env(safe-area-inset-top));left:50%;transform:translate(-50%,6px);
-         font-size:13px;font-weight:800;letter-spacing:.16em;color:#0a1220;background:var(--cyan);
-         padding:5px 12px;border-radius:999px;opacity:0;transition:opacity .18s, transform .18s;}
-  .combo.on{opacity:1;transform:translate(-50%,0);}
+  .combo-slot{height:26px;display:flex;align-items:center;justify-content:center;margin-top:4px;}
+  .combo{font-size:13px;font-weight:800;letter-spacing:.16em;color:#0a1220;background:var(--cyan);
+         padding:5px 12px;border-radius:999px;opacity:0;transform:translateY(6px);
+         transition:opacity .18s, transform .18s;pointer-events:none;}
+  .combo.on{opacity:1;transform:translateY(0);}
 
   .left-stats{position:fixed;top:calc(14px + env(safe-area-inset-top));left:16px;
               font-size:11px;color:var(--dim);letter-spacing:.14em;line-height:1.5;}
@@ -104,10 +105,10 @@
     <div class="brand">Chrono Stack</div>
     <div class="score" id="score">0</div>
     <div class="sub">أفضل نتيجة <b id="best">0</b></div>
+    <div class="combo-slot"><div class="combo" id="combo">COMBO x2</div></div>
   </div>
   <div class="left-stats">الارتفاع <b id="height">0</b></div>
 </div>
-<div class="combo" id="combo">COMBO x2</div>
 
 <div class="slow-wrap">
   <div class="slow-label"><span>Chrono Slow</span><span>Shift</span></div>
