@@ -263,6 +263,7 @@
     score: 0,
     combo: 0,
     best: 0,
+    runBest: 0,
     meter: 1,
     slowHeld: false,
     slowFactor: 0,
@@ -316,8 +317,16 @@
     updateHud();
   }
 
+  function saveBest() {
+    if (S.score > S.best) {
+      S.best = S.score;
+      try { localStorage.setItem('chronoStackBest', String(S.best)); } catch (e) {}
+    }
+  }
+
   function updateHud() {
     el.score.textContent = S.score.toLocaleString('en-US');
+    el.best.textContent = Math.max(S.best, S.score).toLocaleString('en-US');
     el.height.textContent = S.count;
     el.meterFill.style.width = Math.round(S.meter * 100) + '%';
     el.meter.classList.toggle('low', S.meter < 0.2);
@@ -404,6 +413,7 @@
     audioOn();
     resetScene();
     S.phase = 'playing';
+    S.runBest = S.best;
     el.startScreen.classList.remove('show');
     el.overScreen.classList.remove('show');
     spawnBlock();
@@ -505,6 +515,7 @@
       S.shake = Math.max(S.shake, 0.06);
       sfx.drop();
     }
+    saveBest();
     updateHud();
     spawnBlock();
   }
@@ -524,12 +535,8 @@
 
   function endGame() {
     if (S.phase !== 'over') return;
-    const isBest = S.score > S.best;
-    if (isBest) {
-      S.best = S.score;
-      try { localStorage.setItem('chronoStackBest', String(S.best)); } catch (e) {}
-      el.best.textContent = S.best.toLocaleString('en-US');
-    }
+    saveBest();
+    const isBest = S.score > S.runBest && S.score > 0;
     el.finalScore.textContent = S.score.toLocaleString('en-US');
     el.finalBest.textContent = S.best.toLocaleString('en-US');
     el.newBest.classList.toggle('on', isBest && S.score > 0);
